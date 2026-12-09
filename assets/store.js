@@ -106,7 +106,7 @@
 
   function unitPrice(id, variant) {
     if (isBlend(id)) return null;
-    if (id === "kit") return 2500;
+    if (id === "kit") return 3500;
     return variant === "salt" ? 2000 : 1500;
   }
 
