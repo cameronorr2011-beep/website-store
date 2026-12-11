@@ -28,7 +28,8 @@
   BLENDS.forEach(function (blend) { BLEND_BY_ID[blend.id] = blend; });
 
   var CATALOG = {
-    kit: { name: "One-gallon culture kit", image: "/assets/images/culturekit-hero.jpg", kind: "kit" }
+    kit: { name: "One-gallon culture kit", image: "/assets/images/culturekit-hero.jpg", kind: "kit" },
+    media: { name: "f/2 Nutrient Media", image: "/assets/images/f2-concentrate.jpg", kind: "media" }
   };
   STRAINS.forEach(function (strain) {
     CATALOG[strain.id] = { name: strain.name, image: strain.image, kind: "culture" };
@@ -64,6 +65,7 @@
   function isValidLine(line) {
     if (!line || !CATALOG[line.id]) return false;
     if (isBlend(line.id)) return Object.prototype.hasOwnProperty.call(BLEND_SIZES, line.variant);
+    if (line.id === "media") return line.variant === "culture";
     if (line.id === "kit") return isStrain(line.variant);
     return line.variant === "culture" || line.variant === "salt";
   }
@@ -107,6 +109,7 @@
   function unitPrice(id, variant) {
     if (isBlend(id)) return null;
     if (id === "kit") return 3500;
+    if (id === "media") return 2400;
     return variant === "salt" ? 2000 : 1500;
   }
 
@@ -116,6 +119,7 @@
 
   function variantLabel(line) {
     if (isBlend(line.id)) return BLEND_SIZES[line.variant] + " · mixed to order";
+    if (line.id === "media") return "1 L · 500× f/2 concentrate";
     if (line.id === "kit") return "Kit · " + STRAIN_BY_ID[line.variant].name;
     if (line.variant === "salt") return "16 oz culture + f/2 + 1,000 g marine salt";
     return "16 oz culture + 50 mL f/2";
