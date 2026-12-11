@@ -29,7 +29,7 @@
 
   var CATALOG = {
     kit: { name: "One-gallon culture kit", image: "/assets/images/culturekit-hero.jpg", kind: "kit" },
-    media: { name: "f/2 Nutrient Media", image: "/assets/images/f2-concentrate.jpg", kind: "media" }
+    media: { name: "f/2 Nutrient Media", image: "/assets/images/f2-concentrate.svg", kind: "media" }
   };
   STRAINS.forEach(function (strain) {
     CATALOG[strain.id] = { name: strain.name, image: strain.image, kind: "culture" };

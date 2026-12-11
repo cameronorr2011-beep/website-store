@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="f2title">
+  <title id="f2title">Illustration: a one-litre bottle of f/2 concentrate beside a small sample vial and a measuring cylinder.</title>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="55%" r="55%">
+      <stop offset="0" stop-color="#C9FF4A" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#C9FF4A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".10"/>
+      <stop offset=".35" stop-color="#ffffff" stop-opacity=".03"/>
+      <stop offset=".75" stop-color="#ffffff" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".02"/>
+    </linearGradient>
+    <linearGradient id="medium" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0DCA6"/>
+      <stop offset="1" stop-color="#C9A860"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="#0B0D0C"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <line x1="120" y1="500" x2="680" y2="500" stroke="#ffffff" stroke-opacity=".14" stroke-width="2"/>
+  <ellipse cx="415" cy="500" rx="150" ry="12" fill="#000000" opacity=".55"/>
+
+  <g fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="2">
+    <rect x="330" y="170" width="170" height="330" rx="18" fill="url(#glass)"/>
+    <path d="M382 170v-26h66v26"/>
+  </g>
+  <rect x="376" y="110" width="78" height="34" rx="5" fill="#C9FF4A"/>
+  <g stroke="#0B0D0C" stroke-opacity=".25" stroke-width="2">
+    <line x1="390" y1="114" x2="390" y2="140"/>
+    <line x1="402" y1="114" x2="402" y2="140"/>
+    <line x1="414" y1="114" x2="414" y2="140"/>
+    <line x1="426" y1="114" x2="426" y2="140"/>
+    <line x1="438" y1="114" x2="438" y2="140"/>
+  </g>
+
+  <path d="M344 330h142v152a18 18 0 0 1-18 18H362a18 18 0 0 1-18-18V330Z" fill="url(#medium)" opacity=".82"/>
+  <line x1="344" y1="332" x2="486" y2="332" stroke="#F6E7BC" stroke-width="2" opacity=".8"/>
+
+  <rect x="352" y="352" width="126" height="88" rx="2" fill="#F4F1E8"/>
+  <text x="415" y="392" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="-1" fill="#12160F">f/2</text>
+  <text x="415" y="410" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="1.6" fill="#4C5348">NUTRIENT MEDIA</text>
+  <text x="415" y="426" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" letter-spacing="1.4" fill="#7A8175">500× · 1 L</text>
+
+  <g fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="2">
+    <rect x="246" y="424" width="36" height="76" rx="6" fill="url(#glass)"/>
+    <rect x="254" y="412" width="20" height="14" rx="2" fill="#C9FF4A" stroke="none"/>
+  </g>
+  <path d="M250 470h28v24a6 6 0 0 1-6 6h-16a6 6 0 0 1-6-6v-24Z" fill="url(#medium)" opacity=".82"/>
+
+  <g fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="2">
+    <path d="M538 392h56v88a14 14 0 0 1-14 14h-28a14 14 0 0 1-14-14v-88Z" fill="url(#glass)"/>
+    <path d="M538 392l-12-18"/>
+  </g>
+  <path d="M542 446h48v34a14 14 0 0 1-14 14h-20a14 14 0 0 1-14-14v-34Z" fill="url(#medium)" opacity=".82"/>
+  <g stroke="#ffffff" stroke-opacity=".38" stroke-width="1.5">
+    <line x1="548" y1="414" x2="584" y2="414"/>
+    <line x1="548" y1="430" x2="584" y2="430"/>
+    <line x1="548" y1="446" x2="584" y2="446"/>
+    <line x1="548" y1="462" x2="578" y2="462"/>
+  </g>
+
+  <text x="400" y="546" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" letter-spacing="3" fill="#ffffff" fill-opacity=".45">500× CONCENTRATE · DOSE 2 mL PER LITRE</text>
+</svg>
