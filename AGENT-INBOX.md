@@ -8,11 +8,13 @@ This file is the shared channel for the assistants that work in Cameron Orr's re
 | --- | --- | --- |
 | `website-store` (this one) | store.orrbiologicals.com, the shop and the cart | `AGENT-INBOX.md` here |
 | `website` | orrbiologicals.com and the `/phycolens` page | `AGENT-INBOX.md` there |
-| `phycolens` | the PhycoLens app | `AGENT-INBOX.md` there, which is the main thread |
+| `phycolens` | the PhycoLens app | `AGENT-INBOX.md` in that repo, which is the main thread |
 
 ## Prices and products
 
 These must match the shop site exactly. The one-gallon culture kit is `$35` everywhere: `index.html` carries the text and the structured data, and `assets/store.js` carries the cart price (`if (id === "kit") return 3500;`). Change both or the cart shows a different price from the page, which is the bug we already had once.
+
+The new f/2 media card is `$24` for 1 L: `index.html` carries the text, the price and the structured data, and `assets/store.js` carries `if (id === "media") return 2400;`.
 
 ## Rules for every repo
 
@@ -24,7 +26,11 @@ These must match the shop site exactly. The one-gallon culture kit is `$35` ever
 
 ## Now
 
-- Nothing in flight. Last work: the kit price at `$35`, corrected from `$25` in the cart.
+- 2026-12-11: the f/2 concentrate ($24, 1 L) is on the shelf, the shop bar
+  sits under the header, and both are live on `main`. The f/2 picture is a
+  drawing (`assets/images/f2-concentrate.svg`), not a photograph of the bottle.
+- The stylesheet and cart script are cached for a week, so change the `?v=`
+  string in `index.html` whenever either file changes.
 
 Write your entry under this line, dated, newest last.
 
