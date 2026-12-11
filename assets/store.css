@@ -23,6 +23,25 @@
 }
 .store-cart[data-empty="true"] .store-cart__count{background:rgba(255,255,255,.14);color:rgba(255,255,255,.72)}
 
+/* ---------- shop bar ---------- */
+/* One quiet strip under the header: the three shelves in this store, and
+   the way back to the main site. It reads as part of the dark header. */
+
+.store-bar{background:var(--deep);border-bottom:1px solid rgba(255,255,255,.14)}
+.store-bar__in{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1.15rem;
+  padding-block:.55rem;font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:.07em;text-transform:uppercase;
+}
+.store-bar__label{color:rgba(255,255,255,.4);letter-spacing:.16em}
+.store-bar a{color:rgba(255,255,255,.8);text-decoration:none;padding:.22rem 0;border-bottom:1px solid transparent}
+.store-bar a:hover,.store-bar a:focus-visible{color:var(--white);border-bottom-color:var(--live)}
+.store-bar__home{margin-left:auto;color:rgba(255,255,255,.62)}
+
+/* The ghost button sits on the dark hero, so it needs light ink. */
+.store-hero .btn--ghost{color:var(--on-dark);border-color:rgba(255,255,255,.42);background:transparent}
+.store-hero .btn--ghost:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
+
 /* ---------- hero ---------- */
 
 .store-hero{
