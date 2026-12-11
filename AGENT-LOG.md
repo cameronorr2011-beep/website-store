@@ -1,5 +1,56 @@
 # Agent log
 
+## 2026-12-11 — cookie choice, opt-out by default
+
+### What changed
+
+- `assets/consent.js`: a byte-identical copy of the main site's
+  `js/consent.js`. It runs synchronously in `<head>` before `store.js`, so the
+  gate exists before any other script. It reads and writes the store-origin
+  `ob-cookie-consent` record; the choice is remembered for 365 days on this
+  origin.
+- `index.html`: the consent script sits after `<meta charset>` with
+  `data-privacy="https://orrbiologicals.com/privacy#cookies"`. The footer now
+  has Privacy and Cookie settings links. Cookie settings opens the same bar.
+- `Blends/index.html`: a 761-byte noindex redirect to `/#blends` carries the
+  same gate before its inline redirect. It has no header, footer or cart.
+- Before a choice, only the store cart key (`orr-biologicals-store-v1`) and
+  the choice record can use storage. The checkout is a mailto form and stores
+  nothing. Optional records are blocked; Reject clears them.
+- The bar uses the store's Questrial font and monochrome/live-green palette.
+  It is fixed at the bottom: 119 px high at 390 px, 70 px at 1440 px. It does
+  not cover the header or the cart and creates no sideways scroll. Reject and
+  Accept are equal 44 px buttons on the first layer.
+- The asset URL is `?v=20261211d`.
+
+### Checks
+
+- The store was served locally and checked at 390 and 1440 px. The bar does
+  not overlap the header or the `Cart 0` button; the page has no sideways
+  scroll.
+- Adding the f/2 bottle before a choice writes only
+  `orr-biologicals-store-v1`; the badge shows `Cart 1`, the drawer opens, and
+  `document.cookie` is empty.
+- Ignore: no consent record, no optional key, a test gated script does not
+  run, the bar stays.
+- Reject: record `choice: "reject"`, bar gone, the cart is kept, the test key
+  is removed, no cookie. Reload keeps the cart and hides the bar.
+- Footer link: reopens the bar with "Current choice: Rejected" and Close.
+  Accept then stores `choice: "accept"`, hides the bar, runs a test gated
+  script and allows an optional key. No cookie at any point.
+- There is no test suite in this repo. The main repo's tests and build pass.
+
+### Deployed
+
+- Store `main` on GitHub. Hostinger builds it. The exact commit id is in the
+  final report for this job.
+
+### Still open
+
+- Google Fonts is still a third-party font request. It sets no cookies.
+- No real analytics service is installed; the gate is tested with a synthetic
+  gated script.
+
 ## 2026-12-11 — f/2 nutrient media, shop bar, deployed
 
 ### Nutrient media product
