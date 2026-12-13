@@ -1,5 +1,17 @@
 # Agent log
 
+## 2026-12-13 — the shop bar points at the one store page
+
+- The main site has one store page with all three groups at
+  https://orrbiologicals.com/store. This store stays behind it as
+  the cart and checkout.
+- `index.html`: the shop bar's `Shop` label is a link to `/store`,
+  and its right-hand link reads `All three on one page →` and goes
+  there too. The section links still jump inside this page.
+- The footer lists `One page — algae, media and kits`, same URL.
+- No product, price or cart change; no CSS change, so the asset
+  version stays `20261211a`.
+- Checked on the local clone at 1440 and 390.
 ## 2026-12-11 — cookie choice, opt-out by default
 
 ### What changed
