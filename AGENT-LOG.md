@@ -10,6 +10,8 @@
 - The footer's `Live algae, all strains`, `f/2 nutrient media`, `Microalgae
   culture kit` and `Strain list` links are gone.
 - The page's sections, prices, products and cart are unchanged.
+- The bar's label is now “Shop”, and the unused `.nav-drop` dropdown CSS is gone.
+
 ## 2026-12-13 — the shop bar points at the one store page
 
 - The main site has one store page with all three groups at
