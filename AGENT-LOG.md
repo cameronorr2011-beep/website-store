@@ -1,5 +1,15 @@
 # Agent log
 
+## 2026-12-13 — the three shop links leave the store header and bar
+
+- The header's Algae dropdown and its Culture kits link are gone. The nav is
+  now Blends, Store, Articles, About and the cart.
+- The shop bar keeps `Shop` (to https://orrbiologicals.com/store) and
+  `All three on one page →`; the Algae, Nutrient media and Culture kits links
+  are gone.
+- The footer's `Live algae, all strains`, `f/2 nutrient media`, `Microalgae
+  culture kit` and `Strain list` links are gone.
+- The page's sections, prices, products and cart are unchanged.
 ## 2026-12-13 — the shop bar points at the one store page
 
 - The main site has one store page with all three groups at
