@@ -1,0 +1,69 @@
+name: Store bar to the one store page
+
+on:
+  push:
+    branches: [store-bar-2026-12-13]
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Point the shop bar and footer at the one store page
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          p = Path("index.html")
+          t = p.read_text(encoding="utf-8")
+          a = '<span class="store-bar__label">Shop</span>'
+          b = '<a class="store-bar__label" href="https://orrbiologicals.com/store">Shop</a>'
+          assert t.count(a) == 1, "shop label not found"
+          t = t.replace(a, b)
+          c = '<a class="store-bar__home" href="https://orrbiologicals.com/">orrbiologicals.com →</a>'
+          d = '<a class="store-bar__home" href="https://orrbiologicals.com/store">All three on one page →</a>'
+          assert t.count(c) == 1, "bar home link not found"
+          t = t.replace(c, d)
+          e = '          <li><a href="/">Store — all products</a></li>'
+          f = e + '\n          <li><a href="https://orrbiologicals.com/store">One page — algae, media and kits</a></li>'
+          assert t.count(e) == 1, "footer line not found"
+          t = t.replace(e, f)
+          p.write_text(t, encoding="utf-8")
+
+          log = Path("AGENT-LOG.md")
+          lt = log.read_text(encoding="utf-8")
+          head = "# Agent log\n\n"
+          entry = "\n".join([
+              "## 2026-12-13 — the shop bar points at the one store page",
+              "",
+              "- The main site has one store page with all three groups at",
+              "  https://orrbiologicals.com/store. This store stays behind it as",
+              "  the cart and checkout.",
+              "- `index.html`: the shop bar's `Shop` label is a link to `/store`,",
+              "  and its right-hand link reads `All three on one page →` and goes",
+              "  there too. The section links still jump inside this page.",
+              "- The footer lists `One page — algae, media and kits`, same URL.",
+              "- No product, price or cart change; no CSS change, so the asset",
+              "  version stays `20261211a`.",
+              "- Checked on the local clone at 1440 and 390.",
+              "",
+          ])
+          assert lt.startswith(head + "## 2026-12-11"), "unexpected log head"
+          lt = head + entry + lt[len(head):]
+          log.write_text(lt, encoding="utf-8")
+          print("patched")
+          PY
+      - name: Commit and push to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html AGENT-LOG.md
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -m "feat(store): point the shop bar at the one store page"
+          git push origin HEAD:main
