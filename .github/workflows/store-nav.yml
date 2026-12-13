@@ -1,0 +1,88 @@
+name: Store nav sync
+
+on:
+  push:
+    branches: [store-nav-2026-12-13]
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Remove the three shop links
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          p = Path("index.html")
+          t = p.read_text(encoding="utf-8")
+
+          a = "\n".join([
+              '',
+              '      <details class="nav-drop">',
+              '        <summary>Algae</summary>',
+              '        <div class="nav-drop__menu">',
+              '          <a href="#shelf">Live algae</a>',
+              '          <a href="#media">f/2 nutrient media</a>',
+              '          <a href="#dosing">Marine salt and dosing</a>',
+              '        </div>',
+              '      </details>',
+              '      <a href="#kit">Culture kits</a>',
+          ])
+          assert t.count(a) == 1, "header block not found"
+          t = t.replace(a, "")
+
+          b = "\n".join([
+              '',
+              '    <a href="#shelf">Algae</a>',
+              '    <a href="#media">Nutrient media</a>',
+              '    <a href="#kit">Culture kits</a>',
+          ])
+          assert t.count(b) == 1, "bar block not found"
+          t = t.replace(b, "")
+
+          c = "\n".join([
+              '',
+              '          <li><a href="https://orrbiologicals.com/algae">Live algae, all strains</a></li>',
+              '          <li><a href="https://orrbiologicals.com/algae#media">f/2 nutrient media</a></li>',
+              '          <li><a href="https://orrbiologicals.com/culturekits">Microalgae culture kit</a></li>',
+              '          <li><a href="https://orrbiologicals.com/algae#strains">Strain list</a></li>',
+          ])
+          assert t.count(c) == 1, "footer block not found"
+          t = t.replace(c, "")
+          p.write_text(t, encoding="utf-8")
+
+          log = Path("AGENT-LOG.md")
+          lt = log.read_text(encoding="utf-8")
+          head = "# Agent log\n\n"
+          entry = "\n".join([
+              "## 2026-12-13 — the three shop links leave the store header and bar",
+              "",
+              "- The header's Algae dropdown and its Culture kits link are gone. The nav is",
+              "  now Blends, Store, Articles, About and the cart.",
+              "- The shop bar keeps `Shop` (to https://orrbiologicals.com/store) and",
+              "  `All three on one page →`; the Algae, Nutrient media and Culture kits links",
+              "  are gone.",
+              "- The footer's `Live algae, all strains`, `f/2 nutrient media`, `Microalgae",
+              "  culture kit` and `Strain list` links are gone.",
+              "- The page's sections, prices, products and cart are unchanged.",
+              "",
+          ])
+          assert lt.startswith(head + "## 2026-12-13"), "unexpected log head"
+          log.write_text(head + entry + lt[len(head):], encoding="utf-8")
+          print("patched")
+          PY
+      - name: Commit and push to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html AGENT-LOG.md
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -m "feat(store): drop the three shop links from the header, bar and footer"
+          git push origin HEAD:main
